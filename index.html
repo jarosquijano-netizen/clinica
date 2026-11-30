@@ -225,8 +225,8 @@ main:has(.stitch-practice)>.topbar,main:has(.stitch-practice)>.welcome{display:n
   </div>
   <div class="sd-content">
     <section class="sd-greeting">
-      <span class="sd-date">THURSDAY, 27 NOVEMBER 2026</span>
-      <div class="sd-greeting-title"><h1>Good morning, Carlos</h1><span class="material-symbols-outlined" aria-hidden="true">asterisk</span></div>
+      <span class="sd-date" data-dashboard-date></span>
+      <div class="sd-greeting-title"><h1>Welcome to your workspace</h1><span class="material-symbols-outlined" aria-hidden="true">asterisk</span></div>
       <p>Small steps today. More confidence on the ward tomorrow.</p>
     </section>
     <article class="sd-hero">
@@ -236,51 +236,51 @@ main:has(.stitch-practice)>.topbar,main:has(.stitch-practice)>.welcome{display:n
         <p>Learn the phrases to give a clear SBAR handover — one of the most important conversations on the ward.</p>
       </div>
       <div class="sd-pills">
-        <span><span class="material-symbols-outlined" aria-hidden="true">school</span>Your level: A2</span>
+        <span><span class="material-symbols-outlined" aria-hidden="true">school</span><span data-dashboard-hero-level>English level: Not assessed</span></span>
         <span><span class="material-symbols-outlined" aria-hidden="true">chat</span>Clear communication</span>
         <span><span class="material-symbols-outlined" aria-hidden="true">trending_up</span>One step at a time</span>
       </div>
       <footer>
-        <button type="button" class="sd-primary" data-lesson="handover"><span>Continue learning</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+        <button type="button" class="sd-primary" data-lesson="handover"><span data-dashboard-cta>Start learning</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
         <button type="button" class="sd-secondary" data-nav="My learning path">View learning path</button>
       </footer>
     </article>
     <section class="sd-stats" aria-label="Weekly progress metrics">
-      <article><span class="material-symbols-outlined sd-stat-icon" aria-hidden="true">schedule</span><div><strong>3.5h</strong><span>Learning this week</span></div><small>+20%</small></article>
-      <article><span class="material-symbols-outlined sd-stat-icon" aria-hidden="true">menu_book</span><div><strong>12</strong><span>New phrases learned</span></div><small>This week</small></article>
-      <article><span class="material-symbols-outlined sd-stat-icon" aria-hidden="true">school</span><div><strong>A2</strong><span>Current English level</span></div><small>Building up</small></article>
+      <article><span class="material-symbols-outlined sd-stat-icon" aria-hidden="true">schedule</span><div><strong data-dashboard-weekly>0</strong><span>Lessons this week</span></div><small>Completed</small></article>
+      <article><span class="material-symbols-outlined sd-stat-icon" aria-hidden="true">menu_book</span><div><strong data-dashboard-vocabulary>0</strong><span>Phrases learned</span></div><small>All time</small></article>
+      <article><span class="material-symbols-outlined sd-stat-icon" aria-hidden="true">school</span><div><strong data-dashboard-level>—</strong><span>Current English level</span></div><small data-dashboard-level-status>Not assessed</small></article>
     </section>
     <section class="sd-resume">
-      <div class="sd-section-heading"><h2>Pick up where you left off</h2><button type="button" data-nav="My learning path"><span>See all lessons</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button></div>
+      <div class="sd-section-heading"><h2>Practice lessons</h2><button type="button" data-nav="My learning path"><span>See all lessons</span><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button></div>
       <div class="sd-lesson-list">
         <button type="button" class="sd-lesson" data-lesson="handover">
           <span class="sd-lesson-icon"><span class="material-symbols-outlined" aria-hidden="true">medical_services</span></span>
           <span class="sd-lesson-copy"><small>HOSPITAL ENGLISH · 12 MIN</small><strong>Giving a patient handover</strong><span>Use SBAR to share the right details clearly.</span></span>
-          <span class="sd-lesson-meta"><small>Lesson 3 of 8</small><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+          <span class="sd-lesson-meta"><small data-dashboard-lesson-status="handover">Start lesson</small><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
         </button>
         <button type="button" class="sd-lesson" data-lesson="symptoms">
           <span class="sd-lesson-icon sd-warm"><span class="material-symbols-outlined" aria-hidden="true">forum</span></span>
           <span class="sd-lesson-copy"><small>DOCTOR-PATIENT TALK · 9 MIN</small><strong>Asking about symptoms</strong><span>Ask clear questions and understand the answers.</span></span>
-          <span class="sd-lesson-meta"><small>Lesson 2 of 6</small><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+          <span class="sd-lesson-meta"><small data-dashboard-lesson-status="symptoms">Start lesson</small><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
         </button>
         <button type="button" class="sd-lesson" data-lesson="exam">
           <span class="sd-lesson-icon"><span class="material-symbols-outlined" aria-hidden="true">headphones</span></span>
           <span class="sd-lesson-copy"><small>OET LISTENING · 15 MIN</small><strong>Understand a patient consultation</strong><span>Practise listening for key clinical details.</span></span>
-          <span class="sd-lesson-meta sd-arrow-only"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+          <span class="sd-lesson-meta"><small data-dashboard-lesson-status="exam">Start lesson</small><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
         </button>
       </div>
     </section>
     <section class="sd-progress">
-      <div class="sd-progress-heading"><button type="button" data-nav="My learning path"><h2>Your learning path</h2><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button><span>A2 · Elementary</span></div>
-      <div class="sd-level"><div><span>English level</span><b>28% to your next milestone</b></div><div class="sd-track"><span style="width:28%"></span></div></div>
+      <div class="sd-progress-heading"><button type="button" data-nav="My learning path"><h2>Your learning path</h2><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button><span data-dashboard-level-label>Not assessed</span></div>
+      <div class="sd-level"><div><span>Interactive lessons</span><b data-dashboard-sample-total>0 of 3 completed</b></div><div class="sd-track"><span data-dashboard-sample-bar style="width:0%"></span></div></div>
       <div class="sd-progress-list">
-        <div><p><span>Hospital communication</span><b>4 / 10</b></p><div class="sd-mini-track"><span style="width:40%"></span></div></div>
-        <div><p><span>Patient consultations</span><b>2 / 8</b></p><div class="sd-mini-track"><span style="width:25%"></span></div></div>
-        <div><p><span>Exam preparation</span><b>1 / 12</b></p><div class="sd-mini-track"><span style="width:10%"></span></div></div>
+        <div><p><span>Hospital communication</span><b data-dashboard-sample-count="handover">0 / 1</b></p><div class="sd-mini-track"><span data-dashboard-sample-progress="handover" style="width:0%"></span></div></div>
+        <div><p><span>Patient consultations</span><b data-dashboard-sample-count="symptoms">0 / 1</b></p><div class="sd-mini-track"><span data-dashboard-sample-progress="symptoms" style="width:0%"></span></div></div>
+        <div><p><span>Exam practice</span><b data-dashboard-sample-count="exam">0 / 1</b></p><div class="sd-mini-track"><span data-dashboard-sample-progress="exam" style="width:0%"></span></div></div>
       </div>
     </section>
     <section class="sd-goal">
-      <div><h2>Your goal: work abroad</h2><p>Carlos Fernandes · Medical learner · A2</p></div>
+      <div><h2>Your learning focus</h2><p data-dashboard-goal>Set your medical field and destination in My learning path.</p></div>
       <span class="sd-goal-icon"><span class="material-symbols-outlined" aria-hidden="true">public</span></span>
     </section>
   </div>
@@ -461,6 +461,8 @@ main:has(.stitch-practice)>.topbar,main:has(.stitch-practice)>.welcome{display:n
  const quiz=document.getElementById('placementForm');quiz?.addEventListener('submit',event=>{event.preventDefault();const key=[1,0,2,1,1],score=key.reduce((n,answer,i)=>n+(Number(new FormData(quiz).get('q'+i))===answer?1:0),0),levels=['A1','A1','A2','B1','B2','B2'],level=levels[score],notes={A1:'Begin with everyday phrases, basic questions, and short sentences.',A2:'Build core grammar and familiar hospital conversations.',B1:'Practise detailed patient histories and confident handovers.',B2:'Focus on nuance, complex communication, and exam strategy.'};saved.placement={score,level,note:notes[level],date:new Date().toLocaleDateString()};saved.skipPlacement=false;saved.showPlacement=true;persist();navTo('My learning path')});
 }function navTo(label){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav===label));if(label==='Dashboard'){main.innerHTML=dashboardMarkup;document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav==='Dashboard'));bindDynamic();window.scrollTo({top:0,behavior:'smooth'});return}let content='';if(label==='My learning path'){content=pathMarkup()}else if(label==='Practice'){content=practiceMarkup()}else if(label==='Vocabulary'){content=vocabularyMarkup()}else{content=`<section class="page-panel"><div class="eyebrow">YOUR PROGRESS</div><h2>You’re building a steady learning habit</h2><p>Your activity is saved in this browser on this device.</p><div class="path-row"><div class="lesson-icon">check_circle</div><div><b>${saved.completed.length} lessons completed</b><small>${Object.keys(lessons).length-saved.completed.length} sample lessons still to try</small></div></div><div class="path-row"><div class="lesson-icon">auto_stories</div><div><b>${saved.vocabulary.length} vocabulary words saved</b><small>Collected from completed practice</small></div></div><div class="path-row"><div class="lesson-icon">local_fire_department</div><div><b>Keep your streak going</b><small>Short, regular practice builds confidence</small></div></div></section>`}if(label==='Progress'){content=progressMarkupNew()}main.innerHTML=`<div class="topbar"><div class="crumb">My workspace&nbsp; / &nbsp;<b>${label}</b></div><div class="top-actions"><button class="icon-button" aria-label="Notifications" data-toast="You’re all caught up.">♧</button></div></div><section class="welcome"><div><div class="eyebrow">YOUR CLINICA WORKSPACE</div><h1>${label}</h1><p>One practical step at a time, toward confident clinical English.</p></div><button class="primary" data-nav="Dashboard">← Dashboard</button></section>${content}`;bindDynamic()}
     function bindDynamic(){main.querySelectorAll('[data-lesson]').forEach(el=>el.addEventListener('click',()=>openLesson(el.dataset.lesson)));main.querySelectorAll('[data-toast]').forEach(el=>el.addEventListener('click',()=>showToast(el.dataset.toast)));main.querySelectorAll('[data-nav]').forEach(el=>{if(el.closest('.stitch-vocab'))return;el.addEventListener('click',()=>navTo(el.dataset.nav))});if(main.querySelector('[data-path-root]'))bindPath();if(main.querySelector('.stitch-practice'))bindPractice();if(main.querySelector('.stitch-vocab'))bindVocabulary();if(main.querySelector('.stitch-progress'))progressBindNew();window.clinicaCloud?.refreshProfile();window.clinicaCloud?.addSignoutControl();main.querySelector('#notif-btn')?.addEventListener('click',()=>main.querySelector('#notif-toast')?.classList.toggle('hidden'));main.querySelector('#close-toast')?.addEventListener('click',()=>main.querySelector('#notif-toast')?.classList.add('hidden'))}
+function renderDashboardProgress(){const root=main.querySelector('.stitch-dashboard');if(!root)return;const blank={completed:[],vocabulary:[],lessonSessions:[],scores:{},tries:{},pronunciationScores:{}};const data=location.protocol==='file:'||window.clinicaCloud?.isReady?saved:blank;const sessions=data.lessonSessions||[];const completed=new Set(data.completed||[]);sessions.forEach(item=>{if(item.status==='completed'&&item.lessonId)completed.add(item.lessonId)});const now=new Date(),weekStart=new Date(now);weekStart.setHours(0,0,0,0);weekStart.setDate(now.getDate()-(now.getDay()+6)%7);const weekLessons=new Set(sessions.filter(item=>item.status==='completed'&&item.lessonId&&Date.parse(item.completedAt||item.startedAt)>=weekStart.getTime()).map(item=>item.lessonId));const level=data.placement?.level||'';const levelNames={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper-intermediate',C1:'Advanced',C2:'Proficient'};const levelLabel=level?level+' · '+(levelNames[level]||''):'Not assessed';const set=(selector,value)=>{const node=root.querySelector(selector);if(node)node.textContent=value};set('[data-dashboard-date]',now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase());set('[data-dashboard-weekly]',String(weekLessons.size));set('[data-dashboard-vocabulary]',String((data.vocabulary||[]).length));set('[data-dashboard-level]',level||'—');set('[data-dashboard-level-status]',level?'Assessed':'Not assessed');set('[data-dashboard-level-label]',levelLabel);set('[data-dashboard-hero-level]',level?'Your level: '+level:'English level: Not assessed');set('[data-dashboard-cta]',sessions.length||completed.size?'Continue learning':'Start learning');const sampleIds=['handover','symptoms','exam'];const sampleCount=sampleIds.filter(id=>completed.has(id)).length;set('[data-dashboard-sample-total]',sampleCount+' of '+sampleIds.length+' completed');const sampleBar=root.querySelector('[data-dashboard-sample-bar]');if(sampleBar)sampleBar.style.width=Math.round(sampleCount/sampleIds.length*100)+'%';sampleIds.forEach(id=>{const done=completed.has(id),inProgress=sessions.some(item=>item.lessonId===id&&item.status==='in_progress');set('[data-dashboard-lesson-status="'+id+'"]',done?'Completed':inProgress?'Try again':'Start lesson');set('[data-dashboard-sample-count="'+id+'"]',(done?1:0)+' / 1');const bar=root.querySelector('[data-dashboard-sample-progress="'+id+'"]');if(bar)bar.style.width=done?'100%':'0%'});const goal=root.querySelector('[data-dashboard-goal]'),profile=data.profile||{},goalParts=[profile.specialty,profile.destination].filter(Boolean);if(goal)goal.textContent=goalParts.length?goalParts.join(' · ')+(level?' · '+level:''):'Set your medical field and destination in My learning path.'}
+    const bindDynamicBeforeDashboard=bindDynamic;bindDynamic=function(){bindDynamicBeforeDashboard();renderDashboardProgress()};renderDashboardProgress();
     document.querySelectorAll('.nav-item').forEach(el=>el.addEventListener('click',()=>navTo(el.dataset.nav)));main.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',()=>navTo(el.dataset.nav)));main.querySelector('#notif-btn')?.addEventListener('click',()=>main.querySelector('#notif-toast')?.classList.toggle('hidden'));main.querySelector('#close-toast')?.addEventListener('click',()=>main.querySelector('#notif-toast')?.classList.add('hidden'));
     if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
     window.clinicaCloud?.initialize(saved).then(user=>{if(user){const current=document.querySelector('.nav-item.active')?.dataset.nav||'Dashboard';navTo(current)}});

@@ -37,6 +37,10 @@
       const response = await api('/api/learner-data');
       const cloudData = response.data && typeof response.data === 'object' ? response.data : {};
       if (!Object.keys(cloudData).length) {
+        const freshLearnerData = { completed: [], vocabulary: [], scores: {}, tries: {}, pronunciationScores: {}, lessonSessions: [], vocabularyStatus: {} };
+        for (const key of Object.keys(saved)) delete saved[key];
+        Object.assign(saved, freshLearnerData);
+        localStorage.setItem(localKey, JSON.stringify(saved));
         await api('/api/learner-data', { method: 'PUT', body: JSON.stringify({ data: saved }) });
       } else {
         for (const key of Object.keys(saved)) delete saved[key];
@@ -45,6 +49,9 @@
         saved.vocabulary ??= [];
         saved.scores ??= {};
         saved.tries ??= {};
+        saved.pronunciationScores ??= {};
+        saved.lessonSessions ??= [];
+        saved.vocabularyStatus ??= {};
         localStorage.setItem(localKey, JSON.stringify(saved));
       }
       ready = true;
@@ -120,6 +127,6 @@
     location.replace('/login.html');
   });
 
-  window.clinicaCloud = { initialize, save, addSignoutControl, refreshProfile: storeProfile, get user() { return user; } };
+  window.clinicaCloud = { initialize, save, addSignoutControl, refreshProfile: storeProfile, get user() { return user; }, get isReady() { return ready; } };
 })();
 

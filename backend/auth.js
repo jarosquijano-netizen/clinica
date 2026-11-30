@@ -166,18 +166,20 @@ async function handleAuthApi(req, res, url) {
     return sendJson(res, pool ? 200 : 503, { status: pool ? 'ok' : 'database_unavailable', database: Boolean(pool) }), true;
   }
   if (route === 'GET /api/auth/config') {
-    return sendJson(res, 200, { registrationEnabled: process.env.REGISTRATION_ENABLED === 'true' }), true;
+    return sendJson(res, 200, { registrationEnabled: process.env.REGISTRATION_ENABLED === 'true' && Boolean(process.env.PILOT_ACCOUNT_EMAIL) }), true;
   }
   if (!pool) return sendJson(res, 503, { error: 'The account service is not configured. Add a PostgreSQL DATABASE_URL.' }), true;
   if (isMutation && !sameOrigin(req, res)) return true;
 
   if (route === 'POST /api/auth/register') {
-    if (process.env.REGISTRATION_ENABLED !== 'true') return sendJson(res, 403, { error: 'Account creation is closed for this pilot. Please contact the workspace administrator.' }), true;
+    const pilotEmail = String(process.env.PILOT_ACCOUNT_EMAIL || '').trim().toLowerCase();
+    if (process.env.REGISTRATION_ENABLED !== 'true' || !pilotEmail) return sendJson(res, 403, { error: 'Account creation is closed for this pilot. Please contact the workspace administrator.' }), true;
     if (rateLimit(req, res, 'register', 5)) return true;
     const body = await readJson(req);
     const name = String(body.name || '').trim().replace(/\s+/g, ' ');
     const email = String(body.email || '').trim().toLowerCase();
     const password = String(body.password || '');
+    if (email !== pilotEmail) return sendJson(res, 403, { error: 'This pilot account is not enabled for that email address.' }), true;
     if (name.length < 2 || name.length > 100) return sendJson(res, 400, { error: 'Enter your full name.' }), true;
     if (!validEmail(email)) return sendJson(res, 400, { error: 'Enter a valid email address.' }), true;
     if (password.length < 10 || password.length > 256) return sendJson(res, 400, { error: 'Use a password with at least 10 characters.' }), true;

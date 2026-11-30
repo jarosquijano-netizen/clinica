@@ -2,6 +2,8 @@
   let ready = false;
   let user = null;
   let timer;
+  let pendingData = null;
+  let saving = Promise.resolve(true);
   const localKey = 'clinicaLearner';
   const style = document.createElement('style');
   style.textContent = '.cloud-signout{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid #C1C8C4;border-radius:50%;background:#fff;color:#16382E}.cloud-signout:hover{background:#D7E6DE}.cloud-signout .material-symbols-outlined{font-size:19px}';
@@ -58,12 +60,35 @@
 
   function save(saved) {
     if (!ready) return;
+    pendingData = JSON.stringify({ data: saved });
     clearTimeout(timer);
-    timer = setTimeout(() => api('/api/learner-data', { method: 'PUT', body: JSON.stringify({ data: saved }) }).catch(error => {
-      if (error.status === 401) location.replace('/login.html');
-      else console.error('Progress sync failed:', error.message);
-    }), 650);
+    timer = setTimeout(flush, 650);
   }
+
+  function flush() {
+    clearTimeout(timer);
+    timer = null;
+    if (!ready || !pendingData) return saving;
+    const body = pendingData;
+    pendingData = null;
+    saving = fetch('/api/learner-data', {
+      method: 'PUT', credentials: 'same-origin', keepalive: true,
+      headers: { 'Content-Type': 'application/json' }, body
+    }).then(async response => {
+      if (response.ok) return true;
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401) location.replace('/login.html');
+      throw new Error(data.error || 'Progress sync failed.');
+    }).catch(error => {
+      pendingData = body;
+      console.error('Progress sync failed:', error.message);
+      return false;
+    });
+    return saving;
+  }
+
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 
   function addSignoutControl() {
     const host = document.querySelector('.sd-header-actions,.sp-header-actions,.sv-actions,.sg-head,.top-actions');
@@ -82,8 +107,14 @@
     if (!event.target.closest('[data-logout]')) return;
     const button = event.target.closest('[data-logout]');
     button.disabled = true;
-    try { await api('/api/auth/logout', { method: 'POST', body: '{}' }); }
-    catch (error) { console.error('Sign out request failed:', error.message); }
+    try {
+      if (!await flush()) throw new Error('Your latest progress could not be synced. Please stay signed in and try again.');
+      await api('/api/auth/logout', { method: 'POST', body: '{}' });
+    } catch (error) {
+      console.error('Sign out request failed:', error.message);
+      button.disabled = false;
+      return;
+    }
     ready = false;
     localStorage.removeItem(localKey);
     location.replace('/login.html');
@@ -91,3 +122,4 @@
 
   window.clinicaCloud = { initialize, save, addSignoutControl, refreshProfile: storeProfile, get user() { return user; } };
 })();
+

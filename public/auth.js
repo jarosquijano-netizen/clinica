@@ -7,6 +7,7 @@
   const passwordInput = document.getElementById('password');
   const submit = document.getElementById('auth-submit');
   const submitLabel = document.getElementById('submit-label');
+  const termsText = document.getElementById('terms-text');
   const tabs = [...document.querySelectorAll('[data-mode]')];
   let mode = 'signin';
 
@@ -23,8 +24,11 @@
     nameInput.required = signup;
     passwordInput.autocomplete = signup ? 'new-password' : 'current-password';
     document.getElementById('auth-title').textContent = signup ? 'Create your account' : 'Welcome back, Doctor';
-    document.getElementById('auth-subtitle').textContent = signup ? 'Create an account to save your learning and continue on any device.' : 'Sign in to open your workspace and pick up where you left off.';
-    submitLabel.textContent = signup ? 'Create my account' : 'Sign in to workspace';
+    document.getElementById('auth-subtitle').textContent = signup ? 'Create an account to save your learning and continue on any device.' : 'Sign in to continue your learning.';
+    submitLabel.textContent = signup ? 'Create your account' : 'Sign in to your account';
+    termsText.textContent = signup
+      ? 'Your learning progress is linked to your account. Voice samples are deleted after scoring.'
+      : 'Your account keeps your learning progress together. Voice samples are deleted after scoring.';
     setMessage(message, '');
   }
 
@@ -34,7 +38,6 @@
     const reveal = passwordInput.type === 'password';
     passwordInput.type = reveal ? 'text' : 'password';
     button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
-    button.querySelector('span').textContent = reveal ? 'visibility_off' : 'visibility';
   });
 
   async function requestJson(path, options = {}) {
@@ -93,3 +96,4 @@
 
   if (new URLSearchParams(location.search).has('reset')) setMessage(message, 'Your password was reset. You can sign in now.', 'success');
 })();
+

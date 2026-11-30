@@ -8,39 +8,141 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Red+Hat+Text:wght@500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,500,0,1&display=block" rel="stylesheet">
   <style>
-    :root{font-family:Lato,Arial,sans-serif;color:#1a1c1b;background:#faf9f7;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-height:100vh}.layout{min-height:100vh;display:grid;grid-template-columns:minmax(390px,5fr) minmax(500px,7fr)}.brand{display:flex;align-items:center;gap:10px;font:700 22px 'Red Hat Text',sans-serif;color:inherit;text-decoration:none}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#d4f066;color:#16382e}.material-symbols-outlined{font-size:20px;line-height:1;vertical-align:middle}.features{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:38px clamp(32px,5vw,78px);background:#16382e;color:#fff}.features .brand{color:#fff}.feature-top{margin:auto 0;max-width:520px}.eyebrow{font:600 11px/16px 'Red Hat Text',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#a9c6b8}.feature-top h2{max-width:500px;margin:12px 0;font:700 clamp(30px,3.1vw,44px)/1.12 'Red Hat Text',sans-serif;letter-spacing:-.5px}.feature-top>p{max-width:450px;margin:0;color:#d7e6de;font-size:16px;line-height:1.6}.feature-list{display:grid;gap:17px;margin-top:34px}.feature{display:flex;align-items:center;justify-content:space-between;gap:16px}.feature b,.feature small{display:block}.feature b{font:600 16px 'Red Hat Text',sans-serif}.feature small{margin-top:3px;color:#c3d8ce;font-size:13px;line-height:1.45}.feature-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:#ffffff18;color:#d4f066}.feature-foot{display:flex;justify-content:space-between;gap:12px;color:#c3d8ce;font-size:12px}.login-main{display:flex;flex-direction:column;min-width:0;padding:32px clamp(30px,5vw,72px)}.utility{display:flex;justify-content:flex-end;min-height:42px}.mobile-brand{display:none}.auth-card{width:min(100%,460px);margin:auto;padding:32px;border:1px solid #c1c8c4;border-radius:22px;background:#fff;box-shadow:0 12px 40px #16382e0b}.auth-heading{margin-bottom:22px}.auth-heading .eyebrow{color:#59645f}.auth-heading h1{margin:7px 0;font:700 30px/1.2 'Red Hat Text',sans-serif;letter-spacing:-.3px}.auth-heading p{margin:0;color:#59645f;font-size:14px;line-height:1.55}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid #c1c8c4;border-radius:999px;background:#f4f4f1}.tabs button{min-height:42px;border:0;border-radius:999px;background:transparent;color:#59645f;font:600 13px 'Red Hat Text',sans-serif;cursor:pointer}.tabs button[aria-selected=true]{background:#16382e;color:white}.form{display:grid;gap:15px;margin-top:20px}.field{display:grid;gap:6px}.field label{font:600 12px 'Red Hat Text',sans-serif}.field input{width:100%;height:48px;padding:11px 13px;border:1px solid #c1c8c4;border-radius:11px;background:#fff;color:#1a1c1b;font:14px Lato,Arial,sans-serif}.field input:focus{outline:2px solid #aacec0;outline-color:#aacec0;outline-offset:1px}.password-wrap{position:relative}.password-wrap input{padding-right:52px}.password-toggle{position:absolute;right:4px;top:4px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#59645f;cursor:pointer}.forgot-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.forgot{padding:2px 0;border:0;background:none;color:#176d59;font:600 12px 'Red Hat Text',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.primary{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px;border:0;border-radius:999px;background:#16382e;color:white;font:600 14px 'Red Hat Text',sans-serif;cursor:pointer}.primary:hover{background:#225746}.primary:disabled{opacity:.65;cursor:wait}.message{min-height:20px;margin:0;color:#59645f;font-size:13px;line-height:1.45}.message.error{color:#a33128}.message.success{color:#166534}.terms{margin:16px 0 0;color:#68756e;text-align:center;font-size:11px;line-height:1.5}.bottom{max-width:460px;width:100%;margin:24px auto 0;display:flex;justify-content:space-between;gap:12px;color:#68756e;font-size:12px}.dialog{width:min(100% - 28px,440px);padding:26px;border:1px solid #c1c8c4;border-radius:20px;color:#1a1c1b}.dialog::backdrop{background:#102820a6;backdrop-filter:blur(4px)}.dialog h2{margin:0 0 8px;font:700 22px 'Red Hat Text',sans-serif}.dialog p{color:#59645f;font-size:14px;line-height:1.5}.dialog-actions{display:flex;justify-content:flex-end;gap:8px}.secondary{min-height:42px;padding:9px 14px;border:1px solid #c1c8c4;border-radius:999px;background:#fff;color:#16382e;font:600 13px 'Red Hat Text',sans-serif;cursor:pointer}.dialog .primary{width:auto;padding:0 18px}
-    @media(max-width:800px){.layout{display:block;min-height:100dvh}.features{display:none}.login-main{min-height:100dvh;max-width:500px;margin:0 auto;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}.utility{display:none}.mobile-brand{display:flex;margin-bottom:30px}.auth-card{margin:0 auto;padding:22px 18px;border-radius:19px;box-shadow:none}.auth-heading h1{font-size:28px}.auth-heading p{font-size:14px}.form{gap:14px}.field input{height:48px;font-size:16px}.bottom{margin-top:auto;padding-top:26px}.feature-foot{display:none}}
-    @media(max-width:360px){.login-main{padding-left:14px;padding-right:14px}.auth-card{padding:19px 15px}.auth-heading h1{font-size:25px}.bottom{font-size:11px}}
+    :root {
+      color: #1a1c1b;
+      background: #faf9f7;
+      font-family: Lato, Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --forest: #16382e;
+      --muted: #59645f;
+      --line: #c1c8c4;
+      --lime: #d4f066;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; }
+    button, input { font: inherit; }
+    .layout { display: grid; grid-template-columns: minmax(390px, 5fr) minmax(500px, 7fr); min-height: 100vh; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; font: 700 22px 'Red Hat Text', sans-serif; text-decoration: none; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 10px; background: var(--lime); color: var(--forest); font: 700 25px/1 Arial, sans-serif; }
+    .features { display: flex; min-height: 100vh; flex-direction: column; justify-content: space-between; padding: 30px clamp(32px, 5vw, 78px); background: var(--forest); color: #fff; }
+    .features .brand { color: #fff; }
+    .feature-top { width: min(100%, 520px); margin: auto 0; }
+    .eyebrow { color: #a9c6b8; font: 600 11px/16px 'Red Hat Text', sans-serif; letter-spacing: .8px; text-transform: uppercase; }
+    .feature-top h2 { max-width: 500px; margin: 12px 0; font: 700 clamp(30px, 3.1vw, 44px)/1.12 'Red Hat Text', sans-serif; letter-spacing: -.5px; }
+    .feature-top > p { max-width: 450px; margin: 0; color: #d7e6de; font-size: 16px; line-height: 1.6; }
+    .feature-list { display: grid; gap: 19px; margin-top: 32px; }
+    .feature { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .feature-copy b, .feature-copy small { display: block; }
+    .feature-copy b { font: 600 15px 'Red Hat Text', sans-serif; }
+    .feature-copy small { margin-top: 4px; color: #c3d8ce; font-size: 13px; line-height: 1.45; }
+    .feature-icon { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border-radius: 12px; background: #ffffff18; color: var(--lime); }
+    .feature-icon svg { width: 22px; height: 22px; }
+    .icon { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .feature-foot { display: flex; justify-content: space-between; gap: 12px; color: #c3d8ce; font-size: 12px; }
+    .login-main { display: flex; min-width: 0; flex-direction: column; padding: 28px clamp(30px, 5vw, 72px) 24px; }
+    .utility { display: flex; min-height: 42px; justify-content: flex-end; }
+    .utility .eyebrow { color: #7b958a; }
+    .mobile-brand { display: none; }
+    .auth-card { width: min(100%, 460px); margin: auto; padding: 32px; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 12px 40px #16382e0b; }
+    .auth-heading { margin-bottom: 22px; }
+    .auth-heading .eyebrow { color: var(--muted); }
+    .auth-heading h1 { margin: 7px 0; font: 700 30px/1.2 'Red Hat Text', sans-serif; letter-spacing: -.3px; }
+    .auth-heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: #f4f4f1; }
+    .tabs button { min-height: 42px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: 600 13px 'Red Hat Text', sans-serif; }
+    .tabs button[aria-selected="true"] { background: var(--forest); color: #fff; }
+    .form { display: grid; gap: 15px; margin-top: 20px; }
+    .field { display: grid; gap: 6px; }
+    .field[hidden] { display: none !important; }
+    .field label { font: 600 12px 'Red Hat Text', sans-serif; }
+    .field input { width: 100%; height: 48px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: #1a1c1b; font-size: 14px; }
+    .field input::placeholder { color: #79837e; opacity: 1; }
+    .field input:focus { outline: 2px solid #aacec0; outline-offset: 1px; }
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-right: 52px; }
+    .password-toggle { position: absolute; top: 4px; right: 4px; display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; }
+    .password-toggle:hover { background: #f2f5f2; }
+    .password-toggle .eye-hide { display: none; }
+    .password-toggle[aria-label="Hide password"] .eye-show { display: none; }
+    .password-toggle[aria-label="Hide password"] .eye-hide { display: block; }
+    .forgot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .forgot { padding: 2px 0; border: 0; background: none; color: #176d59; cursor: pointer; font: 600 12px 'Red Hat Text', sans-serif; text-decoration: underline; text-underline-offset: 2px; }
+    .primary { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 9px; margin-top: 2px; border: 0; border-radius: 999px; background: var(--forest); color: #fff; cursor: pointer; font: 600 14px 'Red Hat Text', sans-serif; }
+    .primary:hover { background: #225746; }
+    .primary:focus-visible, .tabs button:focus-visible, .forgot:focus-visible, .password-toggle:focus-visible, .secondary:focus-visible { outline: 3px solid #aacec0; outline-offset: 2px; }
+    .primary:disabled { opacity: .65; cursor: wait; }
+    .message { min-height: 18px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .message.error { color: #a33128; }
+    .message.success { color: #166534; }
+    .terms { margin: 16px 0 0; color: #68756e; text-align: center; font-size: 11px; line-height: 1.5; }
+    .bottom { display: flex; width: min(100%, 460px); justify-content: space-between; gap: 12px; margin: 24px auto 0; color: #68756e; font-size: 12px; }
+    .dialog { width: min(100% - 28px, 440px); padding: 26px; border: 1px solid var(--line); border-radius: 20px; color: #1a1c1b; }
+    .dialog::backdrop { background: #102820a6; backdrop-filter: blur(4px); }
+    .dialog h2 { margin: 0 0 8px; font: 700 22px 'Red Hat Text', sans-serif; }
+    .dialog p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .secondary { min-height: 42px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--forest); cursor: pointer; font: 600 13px 'Red Hat Text', sans-serif; }
+    .dialog .primary { width: auto; padding: 0 18px; }
+    @media (max-width: 800px) {
+      .layout { display: block; min-height: 100dvh; }
+      .features { display: none; }
+      .login-main { width: min(100%, 500px); min-height: 100dvh; margin: 0 auto; padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); }
+      .utility { display: none; }
+      .mobile-brand { display: inline-flex; margin-bottom: 30px; }
+      .auth-card { margin: 0 auto; padding: 24px 20px; border-radius: 19px; box-shadow: none; }
+      .auth-heading h1 { font-size: 27px; }
+      .auth-heading p { font-size: 14px; }
+      .form { gap: 14px; }
+      .field input { height: 50px; font-size: 16px; }
+      .password-toggle { top: 5px; }
+      .bottom { margin-top: auto; padding-top: 26px; }
+    }
+    @media (max-width: 360px) {
+      .login-main { padding-right: 14px; padding-left: 14px; }
+      .auth-card { padding: 20px 16px; }
+      .auth-heading h1 { font-size: 25px; }
+      .bottom { font-size: 11px; }
+    }
   </style>
 </head>
 <body>
   <div class="layout">
     <aside class="features">
-      <a class="brand" href="/login.html"><span class="brand-mark"><span class="material-symbols-outlined">asterisk</span></span><span>clinica.</span></a>
-      <div class="feature-top"><span class="eyebrow">CLINICAL ENGLISH WORKSPACE</span><h2>Speak with confidence on every shift.</h2><p>Build the English you need for patient conversations, safe handovers, and the next step in your medical career.</p><div class="feature-list"><div class="feature"><div><b>Structured learning path</b><small>147 focused lesson topics across 27 modules</small></div><span class="feature-icon material-symbols-outlined">route</span></div><div class="feature"><div><b>Speak and listen</b><small>32 clinical scenarios with pronunciation practice</small></div><span class="feature-icon material-symbols-outlined">record_voice_over</span></div><div class="feature"><div><b>Your progress, synced</b><small>Continue learning between phone and desktop</small></div><span class="feature-icon material-symbols-outlined">devices</span></div></div></div>
-      <div class="feature-foot"><span>Voice recordings are not stored after scoring.</span><span>clinica. · Medical English</span></div>
+      <a class="brand" href="/login.html" aria-label="clinica. home"><span class="brand-mark" aria-hidden="true">✳</span><span>clinica.</span></a>
+      <div class="feature-top">
+        <span class="eyebrow">CLINICAL ENGLISH WORKSPACE</span>
+        <h2>Speak with confidence on every shift.</h2>
+        <p>Build practical English for patient conversations, safe handovers, and your medical career abroad.</p>
+        <div class="feature-list">
+          <div class="feature"><div class="feature-copy"><b>A structured learning path</b><small>147 lesson topics across 27 modules</small></div><span class="feature-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5h5v5H4zM15 14h5v5h-5zM9 7.5h4a3 3 0 0 1 3 3v3.5"/><path d="m13.5 12.5 2.5 2.5 2.5-2.5"/></svg></span></div>
+          <div class="feature"><div class="feature-copy"><b>Listening and speaking</b><small>32 clinical scenarios with pronunciation practice</small></div><span class="feature-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span></div>
+          <div class="feature"><div class="feature-copy"><b>Your progress on every device</b><small>Continue learning on your phone or computer</small></div><span class="feature-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="15" rx="2"/><path d="M7 16h5M19 8v11M17 19h4"/></svg></span></div>
+        </div>
+      </div>
+      <div class="feature-foot"><span>Voice samples are deleted after scoring.</span><span>clinica. · Medical English</span></div>
     </aside>
     <main class="login-main">
       <div class="utility"><span class="eyebrow">YOUR CLINICA WORKSPACE</span></div>
-      <a class="brand mobile-brand" href="/login.html"><span class="brand-mark"><span class="material-symbols-outlined">asterisk</span></span><span>clinica.</span></a>
-      <section class="auth-card">
-        <div class="auth-heading"><span class="eyebrow">CLINICAL ENGLISH WORKSPACE</span><h1 id="auth-title">Welcome back, Doctor</h1><p id="auth-subtitle">Sign in to open your workspace and pick up where you left off.</p></div>
+      <a class="brand mobile-brand" href="/login.html" aria-label="clinica. home"><span class="brand-mark" aria-hidden="true">✳</span><span>clinica.</span></a>
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-heading"><span class="eyebrow">CLINICAL ENGLISH WORKSPACE</span><h1 id="auth-title">Welcome back, Doctor</h1><p id="auth-subtitle">Sign in to continue your learning.</p></div>
         <div class="tabs" role="tablist" aria-label="Account access"><button type="button" data-mode="signin" role="tab" aria-selected="true">Sign in</button><button type="button" data-mode="signup" role="tab" aria-selected="false">Create account</button></div>
         <form id="auth-form" class="form">
-          <div class="field" id="name-field" hidden><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" placeholder="Dr. Aisha Patel"></div>
-          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="dr.patel@hospital.org"></div>
-          <div class="field"><div class="forgot-row"><label for="password">Password</label><button type="button" class="forgot" id="forgot-open">Forgot password?</button></div><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="256" placeholder="At least 10 characters"><button type="button" class="password-toggle" id="password-toggle" aria-label="Show password"><span class="material-symbols-outlined">visibility</span></button></div></div>
+          <div class="field" id="name-field" hidden><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" placeholder="Enter your full name"></div>
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@hospital.com"></div>
+          <div class="field"><div class="forgot-row"><label for="password">Password</label><button type="button" class="forgot" id="forgot-open">Forgot password?</button></div><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="256" placeholder="Enter your password"><button type="button" class="password-toggle" id="password-toggle" aria-label="Show password"><svg class="icon eye-show" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="icon eye-hide" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6.1 0 9.5 6 9.5 6a16 16 0 0 1-3 3.5M6.2 6.7C3.8 8.1 2.5 12 2.5 12s3.4 6 9.5 6c1.2 0 2.2-.2 3.2-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div></div>
           <p class="message" id="auth-message" role="status" aria-live="polite"></p>
-          <button class="primary" id="auth-submit" type="submit"><span id="submit-label">Sign in to workspace</span><span class="material-symbols-outlined">arrow_forward</span></button>
+          <button class="primary" id="auth-submit" type="submit"><span id="submit-label">Sign in to your account</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
         </form>
-        <p class="terms">Creating an account saves your profile and learning progress so you can continue on your other devices. Pronunciation audio is not kept after scoring.</p>
+        <p class="terms" id="terms-text">Your learning progress is linked to your account. Voice samples are deleted after scoring.</p>
       </section>
       <footer class="bottom"><span>clinica. · Medical English</span><span>Secure account · Private progress</span></footer>
     </main>
   </div>
-  <dialog class="dialog" id="forgot-dialog"><form id="forgot-form"><h2>Reset your password</h2><p>Enter the email address on your account. If password recovery is configured, we will email a reset link.</p><div class="field"><label for="forgot-email">Email address</label><input id="forgot-email" type="email" autocomplete="email" required maxlength="254" placeholder="dr.patel@hospital.org"></div><p class="message" id="forgot-message" role="status" aria-live="polite"></p><div class="dialog-actions"><button type="button" class="secondary" id="forgot-close">Cancel</button><button class="primary" type="submit" id="forgot-submit">Send reset link</button></div></form></dialog>
+  <dialog class="dialog" id="forgot-dialog"><form id="forgot-form"><h2>Reset your password</h2><p>Enter the email address on your account. If password recovery is configured, we will email a reset link.</p><div class="field"><label for="forgot-email">Email address</label><input id="forgot-email" type="email" autocomplete="email" required maxlength="254" placeholder="name@hospital.com"></div><p class="message" id="forgot-message" role="status" aria-live="polite"></p><div class="dialog-actions"><button type="button" class="secondary" id="forgot-close">Cancel</button><button class="primary" type="submit" id="forgot-submit">Send reset link</button></div></form></dialog>
   <script src="/auth.js"></script>
 </body>
 </html>
+

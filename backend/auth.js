@@ -165,10 +165,14 @@ async function handleAuthApi(req, res, url) {
   if (route === 'GET /api/health') {
     return sendJson(res, pool ? 200 : 503, { status: pool ? 'ok' : 'database_unavailable', database: Boolean(pool) }), true;
   }
+  if (route === 'GET /api/auth/config') {
+    return sendJson(res, 200, { registrationEnabled: process.env.REGISTRATION_ENABLED === 'true' }), true;
+  }
   if (!pool) return sendJson(res, 503, { error: 'The account service is not configured. Add a PostgreSQL DATABASE_URL.' }), true;
   if (isMutation && !sameOrigin(req, res)) return true;
 
   if (route === 'POST /api/auth/register') {
+    if (process.env.REGISTRATION_ENABLED !== 'true') return sendJson(res, 403, { error: 'Account creation is closed for this pilot. Please contact the workspace administrator.' }), true;
     if (rateLimit(req, res, 'register', 5)) return true;
     const body = await readJson(req);
     const name = String(body.name || '').trim().replace(/\s+/g, ' ');
@@ -276,3 +280,4 @@ async function handleAuthApi(req, res, url) {
 }
 
 module.exports = { initDatabase, getPool, currentUser, handleAuthApi };
+

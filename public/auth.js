@@ -47,6 +47,10 @@
     return data;
   }
 
+  requestJson('/api/auth/config').then(config => {
+    if (!config.registrationEnabled) document.querySelector('.tabs').hidden = true;
+  }).catch(() => {});
+
   async function importLegacyProgress() {
     let local;
     try { local = JSON.parse(localStorage.getItem('clinicaLearner') || 'null'); } catch { return; }

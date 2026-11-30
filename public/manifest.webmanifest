@@ -1,0 +1,19 @@
+{
+  "name": "Clinica · Medical English",
+  "short_name": "Clinica",
+  "description": "Clinical English learning and speaking practice for doctors.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f2",
+  "theme_color": "#183b35",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
